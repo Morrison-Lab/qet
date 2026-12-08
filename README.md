@@ -50,7 +50,7 @@ Then use the shortcode in your document:
 ## Merge checks
 
 - `annotation-gate.yml` re-checks every workflow run on a commit when one finishes and posts one `annotation-gate` check run.
-  That check fails on error or warning annotations even when the job that wrote them passed.
+  That check fails on any error, warning or notice annotation, even when the job that wrote it passed.
 - `check-merge-drops.yml` fails when a merge commit silently dropped lines either side added since the merge base.
 
 ## Resources
