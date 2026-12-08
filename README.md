@@ -13,7 +13,7 @@ A template repository for creating [Quarto](https://quarto.org/) extensions.
 
 ## Repository Structure
 
-```
+```text
 .
 ├── _extensions/
 │   └── myextension/          # Rename to your extension name
@@ -47,9 +47,16 @@ Then use the shortcode in your document:
 {{< myextension >}}
 ```
 
+## Continuous integration
+
+- `check-repo-hygiene.yml` runs gha's repository-hygiene suite on every push to `main` and every pull request: junk files, committed secrets, non-standard characters, new line breaks, typos, and YAML, workflow and Markdown lint.
+  See the [gha documentation](https://github.com/Morrison-Lab/gha#readme) for the inputs that turn each check off or tune it.
+- `claude.yml` answers `@claude` mentions from trusted users, and `claude-code-review.yml` reviews each pull request.
+  Both need the `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) secret.
+- `preview.yml` and `preview-deploy.yml` publish a preview of each pull request, and `publish.yml` publishes `main`.
+
 ## Resources
 
 - [Quarto Extensions Documentation](https://quarto.org/docs/extensions/)
 - [Creating Quarto Shortcodes](https://quarto.org/docs/extensions/shortcodes.html)
 - [Quarto Lua API Reference](https://quarto.org/docs/extensions/lua-api.html)
-
