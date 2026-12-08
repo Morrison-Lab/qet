@@ -47,6 +47,12 @@ Then use the shortcode in your document:
 {{< myextension >}}
 ```
 
+## Continuous integration
+
+- `annotation-gate.yml` re-checks every workflow run on a commit when one finishes and posts one `annotation-gate` check run.
+  That check fails on error or warning annotations even when the job that wrote them passed.
+- `check-merge-drops.yml` fails when a merge commit silently dropped lines either side added since the merge base.
+
 ## Resources
 
 - [Quarto Extensions Documentation](https://quarto.org/docs/extensions/)
