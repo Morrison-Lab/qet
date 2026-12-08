@@ -47,7 +47,7 @@ Then use the shortcode in your document:
 {{< myextension >}}
 ```
 
-## Continuous integration
+## Merge checks
 
 - `annotation-gate.yml` re-checks every workflow run on a commit when one finishes and posts one `annotation-gate` check run.
   That check fails on error or warning annotations even when the job that wrote them passed.
