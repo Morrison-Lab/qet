@@ -31,6 +31,7 @@ A template repository for creating [Quarto](https://quarto.org/) extensions.
 - `claude.yml` answers `@claude` mentions from trusted users, and `claude-code-review.yml` reviews each pull request.
   Both need the `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) secret.
 - `preview.yml` and `preview-deploy.yml` publish a preview of each pull request, and `publish.yml` publishes `main`.
+- `.github/dependabot.yml` opens a weekly pull request when a pinned action or reusable workflow has a newer release.
 
 ## Installation
 
