@@ -1,0 +1,37 @@
+# Fails in an extension made from qet while it still holds the template's
+# placeholder name, author, or text. "Use this template" copies this workflow
+# into every new repository, so each one fails until those are replaced.
+# In qet itself it passes: there is nothing to check.
+# Keep `template` as it is: it names the repository that yours was made from.
+#
+# For a line that must keep one of these texts, add the comment
+# `check-template-identity: allow: <reason>` to that line.
+name: Check template identity
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-template-identity.yml@v3
+    with:
+      template: Morrison-Lab/qet
+      # Read for the template's address and for the texts in `strings`.
+      files: '_extensions/*.yml _extensions/*.lua example.qmd _quarto.yml'
+      # Read for `strings` only, so a README may credit qet by its address.
+      prose-files: 'README.md CLAUDE.md AGENTS.md .github/copilot-instructions.md'
+      strings: |
+        myextension
+        Your Name
+        My Extension Example
+        username/repo-name
+        # Quarto Extension Template
+        A template repository for creating
