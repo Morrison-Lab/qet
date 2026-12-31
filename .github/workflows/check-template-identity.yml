@@ -1,6 +1,6 @@
-# Fails in an extension made from qet while it still holds the template's
-# placeholder name, author, or text. "Use this template" copies this workflow
-# into every new repository, so each one fails until those are replaced.
+# Fails in an extension made from qet while the files below still contain the
+# template's placeholder name, author, or text. "Use this template" copies this
+# workflow into every new repository, so each one fails until those are replaced.
 # In qet itself it passes: there is nothing to check.
 # Keep `template` as it is: it names the repository that yours was made from.
 #
@@ -30,7 +30,8 @@ jobs:
       prose-files: 'README.md CLAUDE.md AGENTS.md .github/copilot-instructions.md'
       strings: |
         myextension
-        Your Name
+        myextension.lua
+        author: Your Name
         My Extension Example
         username/repo-name
         # Quarto Extension Template
