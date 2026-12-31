@@ -28,6 +28,10 @@ A template repository for creating [Quarto](https://quarto.org/) extensions.
 
 - `check-repo-hygiene.yml` runs gha's repository-hygiene suite on every push to `main` and every pull request: junk files, committed secrets, non-standard characters, new line breaks, typos, and YAML, workflow and Markdown lint.
   See the [gha documentation](https://github.com/Morrison-Lab/gha#readme) for the inputs that turn each check off or tune it.
+- `check-template-identity.yml` fails in a repository made from this template until steps 3 to 6 above have replaced the placeholder name, author, and text inside its files.
+  Until then, its runs are red on purpose.
+  In the template itself it passes.
+  It does not check directory names (step 2).
 - `claude.yml` answers `@claude` mentions from trusted users, and `claude-code-review.yml` reviews each pull request.
   Both need the `CLAUDE_CODE_OAUTH_TOKEN` (or `ANTHROPIC_API_KEY`) secret.
 - `preview.yml` and `preview-deploy.yml` publish a preview of each pull request, and `publish.yml` publishes `main`.
